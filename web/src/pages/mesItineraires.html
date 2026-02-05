@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/mesItineraires.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script src="../scripts/mesItineraires.js" type="module"></script>
+    <title>Mes Itinéraires</title>
+</head>
+
+<body>
+
+
+    <div class="content">
+        <div id="navbar"></div>
+        <div class="title">
+            <h2 class="page__title"><img src="../../images/position.webp" alt="logo_itinéraires" class="icon_menu"> Mes
+                Itinéraires</h2>
+        </div>
+        <div class="page">
+            <div class="result">
+                <h3 class="page__title">Feuille de route</h3>
+                <div id="results_container">
+                    <template id="template_itinerary">
+                        <div>
+                            <a href=""></a>
+                        </div>
+                    </template>
+                    <template id="template_no_itinerary">
+                        <div>
+                            <p></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <a href="nouvelItineraire.html" class="title_link">Créer un Itinéraire</a>
+        </div>
+        <div id="footer"></div>
+    </div>
+
+</body>
+
+</html>

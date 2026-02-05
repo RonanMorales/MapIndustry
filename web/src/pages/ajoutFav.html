@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="src/images/logo.webp">
+    <link rel="stylesheet" href="src/styles/ajoutFav.css">
+    <script src="src/scripts/auth_utils.js"></script>
+    <script src="src/scripts/verifAuth.js"></script>
+    <script src="src/components/navbar.js" defer></script>
+    <script src="src/components/footer.js" defer></script>
+    <script src="src/scripts/ajoutFav.js" type="module"></script>
+    <title>Ajouter aux favoris</title>
+</head>
+
+<body>
+
+    <div class="content">
+        <div id="navbar"></div>
+        <h2 class="page__title">Ajouter L'itinéraire au Favoris</h2>
+        <div id="page" class="page">
+            <div>
+                <form class="page__form" id="form">
+                    <input type="text" placeholder="Nom" class="page__input" id="nom" required>
+                    <input type="submit" value="Enregistrer" class="page__button" id="submit_btn">
+                </form>
+                <div class="page__link">
+                    <a href="javascript: history.go(-1)" class="link"><img src="../../images/arrow-small-left.png" alt="flèche"
+                            class="icon_menu">Annuler</a>
+
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+
+</body>
+
+</html>

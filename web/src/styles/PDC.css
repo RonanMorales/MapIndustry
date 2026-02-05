@@ -1,0 +1,52 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+
+    margin: 0;
+    font-family: "Noto Sans", sans-serif;
+}
+
+.logo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 130px;
+}
+
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.page {
+    padding: 2.5rem;
+    width: 100%;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.page__title {
+    color: #1D7878;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.paragraphe{
+    margin-bottom: 20px;
+}
+
+span{
+    padding: 20px;
+}
+
+.liste{
+    padding: 20px;
+}

@@ -1,0 +1,13 @@
+utilisé des méthode métier en séparant les action répétitive
+
+ - connection à l'api
+ - appel GET / POST
+ - utilisation session
+
+-> connection API -> mettre la méthode en paramètre ou via des méthodes qui appelle une même méthode avec tous les paramètres
+
+-> modificationCompte -> gérer la modification d'un seul/deux attribut(s) et non tout
+    - le faire côté client en appellant la route avec les informations courrante de l'utilisateur
+    - le faire côté serveur en vérifiant le body envoyer (element null/manquant)
+
+-> ajouter route récupérer toute les catégories -> pour les ajouté dynamiquement / ou parcourir tous les poi courants et récupérer leurs catégories avec la table appartenir

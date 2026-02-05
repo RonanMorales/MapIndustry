@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/modifierCompte.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script src="../scripts/modifierCompte.js" type="module"></script>
+    <title>Modification Compte</title>
+</head>
+
+<body>
+    <div id="navbar"></div>
+    <h2 class="page__title" id="page_title"></h2>
+    <div class="content">
+        <div id="page" class="page">
+            <form class="page__form" id="form">
+                <input type="email" placeholder="Login" class="page__input" id="login" required>
+                <input type="text" placeholder="Nom" class="page__input" id="nom" required>
+                <input type="password" placeholder="Mot de passe" class="page__input" id="password">
+
+                <div class="checkbox-container">
+                    <input type="checkbox" id="showPwd"
+                        onclick="document.getElementById('password').type = this.checked ? 'text' : 'password'">
+                    <label for="showPwd">Afficher le mot de passe</label>
+                </div>
+
+                <input type="submit" value="Enregistrer" class="page__button">
+
+            </form>
+            <div class="page__link">
+                <a href="./gestionComptes.html" class="link"><img src="../../images/arrow-small-left.png" alt="flèche"
+                        class="icon_menu">Annuler</a>
+            </div>
+        </div>
+    </div>
+    <div id="footer"></div>
+</body>
+
+</html>

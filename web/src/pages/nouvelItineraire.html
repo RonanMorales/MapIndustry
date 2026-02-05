@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/nouvelItineraires.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script type="module" src="../scripts/nouvelItineraire.js"></script>
+    <title>Nouvel Itinéraire</title>
+</head>
+
+<body>
+
+
+    <div class="content">
+        <div id="navbar"></div>
+
+        <div class="page">
+            <div class="title">
+                <h2 class="page__title"><img src="../../images/position.webp" alt="logo_itinéraires"
+                        class="icon_menu">Nouvel
+                    Itinéraire</h2>
+            </div>
+            <div class="page__select">
+                <form class="page__select__form" id="calcul_itineraire">
+                    <div class="page__select__form__input">
+                        <img src="../../images/search.webp" alt="image_recherche" class="page__select__image">
+                        <input type="text" placeholder="Ville de départ" class="form__input" id="start"
+                            list="ville1_list">
+                        <span class="input_underline"></span>
+                        <datalist id="ville1_list">
+                        </datalist>
+                    </div>
+                    <div class="page__select__form__input">
+                        <img src="../../images/search.webp" alt="image_recherche" class="page__select__image">
+                        <input type="text" placeholder="Ville d'arrivée" class="form__input" id="end"
+                            list="ville2_list">
+                        <span class="input_underline"></span>
+                        <datalist id="ville2_list">
+                        </datalist>
+                    </div>
+                    <button type="submit" class="page__select__button">
+                        <img src="../../images/magic-wand.png" alt="Envoyer" class="page__select__image">
+                    </button>
+                </form>
+            </div>
+            <div class="result">
+                <h3 class="page__title">Feuille de route</h3>
+                <div id="results_container">
+                    <template id="template_itinerary">
+                        <div>
+                            <a href=""></a>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="page__button">
+                <button class="button__POI" id="list_POI_btn">POI de l'Itinéraire</button>
+                <button class="button__Fav" id="ajt_fav_btn">Ajouter au Favoris</button>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    font-family: "Noto Sans", sans-serif;
+}
+
+.logo {
+    width: 90px;
+}
+
+.icon_menu {
+    width: 35px;
+    margin-right: 10px;
+}
+
+.icon_menu_big {
+    width: 50px;
+    margin-right: 10px;
+}
+
+.icon_menu_list {
+    width: 25px;
+}
+
+.page__title {
+    color: #1D7878;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+.page__carte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    max-width: max-content;
+    margin: 0 auto;
+    position: relative;
+}
+
+.carte-wrapper {
+    position: relative;
+    width: fit-content;
+}
+
+.page__carte__image {
+    display: block;
+    max-width: 100%;
+    -webkit-mask-image: url(../images/forme_carte.webp);
+    mask-image: url(../images/forme_carte.webp);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    pointer-events: none;
+    z-index: -10;
+}
+
+.btn-zone {
+    position: absolute;
+    display: flex;
+    align-items: center;
+}
+
+.zone-1 {
+    top: 68%;
+    left: 5%;
+}
+
+.zone-2 {
+    top: 20%;
+    right: 20%;
+}
+
+.page__carte a {
+    color: black;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.page__covoiturage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page__select {
+    margin-bottom: 2em;
+}
+
+.page__select__image {
+    width: 35px;
+}
+
+.page__select__button {
+    cursor: pointer;
+    margin-left: 10px;
+    padding: 1em;
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+    transition: 0.1s cubic-bezier(.65,.05,.36,1);
+}
+
+.page__select__button:hover {
+    background-color: #f3f3f3ff;
+}
+
+.page__title__gras {
+    color: #1D7878;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.page__select__form {
+    margin: 10px;
+    padding: 1em;
+    padding-left: 25px;
+    border-radius: 15px;
+    border: 2px solid #1D7878;
+    display: flex;
+    align-items: center;
+}
+
+.page__select__form__input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-right: 20px;
+    margin: 15px 10px;
+}
+
+#start,
+#end {
+    font-size: 25px;
+    border: none;
+    padding: 5px;
+}
+
+.page__rassemblement {
+    display: none;
+    margin: 10px;
+    margin-bottom: 2em;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #1D7878;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page__result{
+    min-width: 600px;
+    /* margin:30px; */
+}
+
+.rdv_msg {
+    font-weight: 700;
+}
+
+.form__input:focus {
+    outline: none;
+}
+
+.form__input + .input_underline::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    width: 0;
+    height: 2px;
+    background-color: #1D7878;
+    transition: width 0.3s cubic-bezier(.65,.05,.36,1);
+}
+
+.form__input:focus + .input_underline::after {
+    width: 100%;
+}

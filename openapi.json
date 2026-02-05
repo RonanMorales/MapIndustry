@@ -1,0 +1,1223 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Express JSON-Only API Simple Server",
+        "version": "1.0.0",
+        "description": "API REST/Express simple (echanges exclusivement en JSON)."
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3000"
+        }
+    ],
+    "paths": {
+        "/login": {
+            "post": {
+                "summary": "Connecte l'utilisateur à son compte",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "login": {
+                                        "description": "Le nom de l'utilisateur",
+                                        "type": "string",
+                                        "example": "myusername81"
+                                    },
+                                    "password": {
+                                        "description": "Le mot de passe de l'utilisateur",
+                                        "type": "string",
+                                        "example": "mypassword1234"
+                                    }
+                                },
+                                "required": [
+                                    "login",
+                                    "password"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Utilisateur connecté",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "description": "Le status qui est renvoyé",
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "token": {
+                                            "description": "Token d'authentification",
+                                            "type": "string",
+                                            "example": "3LCJlc3RhZG1pbiI6"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok",
+                                        "token"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Utilisateur non connecté car erreur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "description": "Le status qui est renvoyé",
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "description": "Le message expliquant l'erreur",
+                                            "type": "string",
+                                            "example": "Ce compte n'existe pas"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/research": {
+            "post": {
+                "summary": "Recherche d'une ville",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "research": {
+                                        "description": "Le nom de la ville",
+                                        "type": "string",
+                                        "example": "Castr"
+                                    },
+                                    "nb_results": {
+                                        "description": "Nombre de résultats souhaités (optionnel, 5 par défaut)",
+                                        "type": "number",
+                                        "example": 2
+                                    }
+                                },
+                                "required": [
+                                    "research"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Résultat de la recherche",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "description": "id Ville",
+                                                "type": "number",
+                                                "example": 1
+                                            },
+                                            "nom": {
+                                                "description": "Nom Ville",
+                                                "type": "string",
+                                                "example": "Argelac"
+                                            },
+                                            "latitude": {
+                                                "description": "latitude ville",
+                                                "type": "number",
+                                                "format": "number",
+                                                "example": 47.926956
+                                            },
+                                            "longitude": {
+                                                "description": "longitude ville",
+                                                "type": "number",
+                                                "format": "number",
+                                                "example": -4.569858
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/register": {
+            "post": {
+                "summary": "S'inscrire en tant qu'utilisateur",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "login": {
+                                        "description": "Le login de l'utilisateur",
+                                        "type": "string",
+                                        "example": "vcl5249a@gmail.com"
+                                    },
+                                    "password": {
+                                        "description": "Le mot de passe de l'utilisateur",
+                                        "type": "string",
+                                        "example": "haktov-qyCpi2-jezvyk"
+                                    }
+                                },
+                                "required": [
+                                    "login",
+                                    "password"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Création du compte",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Compte créé"
+                                        },
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Login manquant",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Le login doit être un e-mail valide"
+                                        },
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Se déclenche lorsque l'utilisateur essaie d'ajouter un login déjà existant",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Ce compte existe déjà"
+                                        },
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/deleteAccount": {
+            "delete": {
+                "summary": "Supprimer un utilisateur via son identifiant",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "idAccount": {
+                                        "description": "L'id du compte à supprimer (optionnel, seulement un admin est autorisé à utiliser ce paramètre)",
+                                        "type": "number",
+                                        "example": 1
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "La suppression du compte s'est bien déroulée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Compte supprimé"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Erreur lors de la suppression du compte",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur lors de la suppression du compte"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Si un utilisateur non-admin tente de supprimer un compte qui n'est pas sien",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Vous devez être admin"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/setAccount": {
+            "put": {
+                "summary": "Modifier un utilisateur",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "idAccount": {
+                                        "description": "L'id du compte à modifier (optionnel, seulement un admin est autorisé à utiliser ce paramètre)",
+                                        "type": "number",
+                                        "example": 1
+                                    },
+                                    "newLogin": {
+                                        "description": "Le nouveau login",
+                                        "type": "string",
+                                        "example": "Vcl5249a@gmail.com"
+                                    },
+                                    "newName": {
+                                        "description": "Le nouveau nom",
+                                        "type": "string",
+                                        "example": "Alexandre"
+                                    },
+                                    "newPassword": {
+                                        "description": "Le nouveau mot de passe",
+                                        "type": "string",
+                                        "example": "Haktov-qyCpi2-jezvyk"
+                                    }
+                                },
+                                "required": [
+                                    "newLogin", "newName", "newPassword"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "La modification du compte s'est bien déroulée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Compte modifié"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Erreur lorsque la modification ne se passe pas bien",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur lors de la modification"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Si un utilisateur non-admin tente de modifier un compte qui n'est pas sien",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Vous devez être admin"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/profile": {
+            "get": {
+                "summary": "Affiche les infos de son propre compte (ou d'autres comptes si admin)",
+                "parameters":
+                    {
+                        "name": "idAccount",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "example": 1
+                        }
+                    },
+                "responses": {
+                    "200": {
+                        "description": "Affiche les infos de son propre compte",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "description": "status",
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "user": {
+                                            "description": "user data",
+                                            "type": "object",
+                                            "properties": {
+                                                "login": {
+                                                    "description": "login User",
+                                                    "type": "string",
+                                                    "example": "vcl5249a@gmail.com"
+                                                },
+                                                "nom": {
+                                                    "description": "name User",
+                                                    "type": "string",
+                                                    "example": "vcl5249a"
+                                                }
+                                            },
+                                            "required": [
+                                                "login", "nom"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "user"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "erreur de la récupération des informations utilisateurs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "description": "status",
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "description": "message d'erreur",
+                                            "type": "string",
+                                            "example": "Impossible de récupérer les informations d'utilisateur"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Si un utilisateur non-admin tente de supprimer un compte qui n'est pas sien",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "description": "status",
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "description": "message d'erreur",
+                                            "type": "string",
+                                            "example": "Vous devez être admin"
+                                        }
+                                    },
+                                    "required": [
+                                        "ok", "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/dashboard": {
+            "get": {
+                "summary": "Affiche les infos de tous les comptes utilisateurs",
+                "responses": {
+                    "200": {
+                        "description": "Renvoie tous les comptes de la base",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "description": "id User",
+                                                "type": "number",
+                                                "example": 1
+                                            },
+                                            "login": {
+                                                "description": "login User",
+                                                "type": "string",
+                                                "example": "vcl5249a@gmail.com"
+                                            },
+                                            "nom": {
+                                                "description": "name User",
+                                                "type": "string",
+                                                "example": "vcl5249a"
+                                            },
+                                            "estAdmin": {
+                                                "description": "isAdmin?",
+                                                "type": "boolean",
+                                                "example": false
+                                            }
+                                        },
+                                        "required": [
+                                            "id", "login", "nom", "estAdmin"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Si non-admin tente d'accéder au dashboard"
+                    }
+                }
+            }
+        },
+        "/newItinerary": {
+            "post": {
+                "summary": "créer un itinéraire optimal composé d'une liste de ville entre deux villes suivant un critère choisi",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "from": {
+                                        "description": "id ville départ",
+                                        "type": "number",
+                                        "example": 1
+                                    },
+                                    "to": {
+                                        "description": "id ville arrivée",
+                                        "type": "number",
+                                        "example": 5
+                                    },
+                                    "criteria": {
+                                        "description": "critere de recherche (distance, temps, cout) (optionnel, par défaut: distance)",
+                                        "type": "string",
+                                        "example": "temps"
+                                    }
+                                },
+                                "required": [
+                                    "from",
+                                    "to"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": " Liste des villes de l'itinéraire, et des id des routes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "cities": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "description": "id Ville",
+                                                        "type": "number",
+                                                        "example": 1
+                                                    },
+                                                    "name": {
+                                                        "description": "Nom Ville",
+                                                        "type": "integer",
+                                                        "example": "Castres"
+                                                    },
+                                                    "latitude": {
+                                                        "description": "latitude ville",
+                                                        "type": "number",
+                                                        "format": "number",
+                                                        "example": -40
+                                                    },
+                                                    "longitude": {
+                                                        "description": "longitude ville",
+                                                        "type": "number",
+                                                        "format": "number",
+                                                        "example": 40
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "routes_id": {
+                                            "type": "array",
+                                            "items": {
+                                                "description": "id de la route",
+                                                "type": "number",
+                                                "exemple": 12
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "erreur de récupération des information pour calculer l'itinéraire",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "description": "message d'erreur",
+                                            "type": "string",
+                                            "example": "Il manque au moins 1 paramètre"
+                                        },
+                                        "ok": {
+                                            "description": "message d'erreur",
+                                            "type": "string",
+                                            "example": "Il manque au moins 1 paramètre"
+                                        }
+                                    },
+                                    "required": [
+                                        "message", "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/pointsOfInterest": {
+            "get": {
+                "summary": "retourne la liste des points d'intérêts de la ville",
+                "parameters": [
+                    {
+                        "name": "city_id ",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "exemple": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des points d'intérêts de la ville",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "description": "id POI",
+                                                "type": "number",
+                                                "example": 1001
+                                            },
+                                            "city_id": {
+                                                "description": "id de la ville du poi",
+                                                "type": "number",
+                                                "example": 1
+                                            },
+                                            "name": {
+                                                "description": "nom poi",
+                                                "type": "string",
+                                                "example": "Quartier de Argelac #1"
+                                            },
+                                            "latitude": {
+                                                "description": "latitude poi",
+                                                "type": "number",
+                                                "format": "number",
+                                                "example": -40
+                                            },
+                                            "longitude": {
+                                                "description": "longitude poi",
+                                                "type": "number",
+                                                "format": "number",
+                                                "example": 40
+                                            },
+                                            "distanceFromCenter": {
+                                                "description": "distance du centre de la ville",
+                                                "type": "number",
+                                                "format": "number",
+                                                "example": 1.93
+                                            },
+                                            "categories": {
+                                                "description": "catégorie du poi",
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "accessiblePMR": {
+                                                "description": "est accèssible pour pmr",
+                                                "type": "boolean",
+                                                "example": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Erreur dans l'id de ville",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "message": {
+                                        "type": "string",
+                                        "example": "Id de la ville manquant"
+                                    },
+                                    "ok": {
+                                        "type": "boolean",
+                                        "example": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/saveFav": {
+            "post": {
+                "summary": "Sauvegarder un itinéraire en favori",
+                "description": "Ajoute un itinéraire à la liste des favoris",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Itinéraire Argelac-Fontciel"
+                                    },
+                                    "itinerary": {
+                                        "description": "liste d'id de routes",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number",
+                                            "exemple": 1
+                                            
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "name", "itinerary"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Itinéraire enregistré dans les favoris",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "required": [
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Erreur enregistrement itinéraire",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "L'itinéraire est vide ou trop court"
+                                        },
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        }
+                                    },
+                                    "required": [
+                                        "message",
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/listFav": {
+            "get": {
+                "summary": "Accéder à la liste des itinéraires favoris",
+                "description": "Retourne la liste complète des favoris enregistrés pour l'utilisateur.",
+                "responses": {
+                    "200": {
+                        "description": "Liste des favoris",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "id": {
+                                            "type": "number",
+                                            "example": 1
+                                        },
+                                        "nom": {
+                                            "type": "string",
+                                            "example": "Itinéraire Paris-Lyon"
+                                        },
+                                        "cities": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "number",
+                                                        "example": 1
+                                                    },
+                                                    "nom": {
+                                                        "type": "string",
+                                                        "example": "Bellefond"
+                                                    },
+                                                    "longitude": {
+                                                        "type": "number",
+                                                        "exemple": 44.649405
+                                                    },
+                                                    "latitude": {
+                                                        "type": "number",
+                                                        "exemple": 7.463841
+                                                    }
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/deleteFav": {
+            "delete": {
+                "summary": "Supprimer un itinéraire favori",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "itineraryId": {
+                                        "description": "Id de l'itinéraire",
+                                        "type": "number",
+                                        "example": 123
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Itinéraire correctement supprimé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "required": [
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Suppression impossible",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur lors de la suppression"
+                                        },
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        }
+                                    },
+                                    "required": [
+                                        "message", "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/meetingPoint": {
+            "post": {
+                "summary": "suggestion d'un point central pour le covoiturage",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "city_1": {
+                                        "description": "ville 1",
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "number",
+                                                "example": 1
+                                            },
+                                            "nom": {
+                                                "type": "string",
+                                                "example": "Argelac"
+                                            },
+                                            "latitude": {
+                                                "type": "number",
+                                                "example": 47.926956
+                                            },
+                                            "longitude": {
+                                                "type": "number",
+                                                "example": -4.569858
+                                            }
+                                        }
+                                    },
+                                    "city_2": {
+                                        "description": "ville 2",
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "number",
+                                                "example": 1
+                                            },
+                                            "nom": {
+                                                "type": "string",
+                                                "example": "Fontciel"
+                                            },
+                                            "latitude": {
+                                                "type": "number",
+                                                "example": 47.926956
+                                            },
+                                            "longitude": {
+                                                "type": "number",
+                                                "example": -4.569858
+                                            }
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "city_1", "city_2"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "renvoie la position GPS (lat et lng)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "latitude": {
+                                            "type": "number",
+                                            "example": 49.4673805
+                                        },
+                                        "longitude": {
+                                            "type": "number",
+                                            "example": -0.5109305
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "400": {
+                            "description": "erreur de récupération des information des villes",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                            "ok": {
+                                                "type": "boolean",
+                                                "example": false
+                                            },
+                                            "message": {
+                                                "type": "string",
+                                                "example": "Il manque une ou les deux villes"
+                                            }
+                                        },
+                                        "required": [
+                                            "message"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/ratePOI": {
+            "post": {
+                "summary": "Ajoute une note à un POI (entre 1 et 5 inclus)",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "idPOI": {
+                                        "type": "number",
+                                        "example": 1
+                                    },
+                                    "rating": {
+                                        "type": "number",
+                                        "example": 3
+                                    }
+                                },
+                                "required": [
+                                    "idPOI",
+                                    "rating"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Note ajoutée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "required": [
+                                        "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Note non ajoutée car erreur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "La note devrait être entre 0 et 5"
+                                        },
+                                        "ok": {
+                                            "type": "boolean",
+                                            "example": false
+                                        }
+                                    },
+                                    "required": [
+                                        "message", "ok"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp" />
+    <link rel="stylesheet" href="../styles/gestionComptes.css" />
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script src="../scripts/gestionComptes.js" type="module"></script>
+    <title>Gestion des Comptes</title>
+</head>
+
+<body>
+    <div class="content">
+        <div id="navbar"></div>
+        <div id="page" class="page">
+            <h2 class="page__title">Gestion des Comptes</h2>
+
+            <div class="page__compte">
+                <div class="page__compte__container">
+                    <h3 class="page__compte__title">Id</h3>
+                    <h3 class="page__compte__title">Addresse Mail</h3>
+                    <h3 class="page__compte__title">Nom</h3>
+                    <h3 class="page__compte__title">estAdmin</h3>
+                    <h3 class="page__compte__title">Modifier</h3>
+                    <h3 class="page__compte__title">Supprimer</h3>
+                </div>
+                <div class="page__compte__result" id="compte_result">
+                    <template id="template_compte">
+                        <div class="user_row">
+                            <p class="compte_id"></p>
+                            <p class="compte_login"></p>
+                            <p class="compte_name"></p>
+                            <p class="compte_est_admin"></p>
+                            <img src="../images/user-edit.png" alt="edit" class="edit_account">
+                            <img src="../images/delete.png" alt="delete" class="delete_account">
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+</body>
+
+</html>

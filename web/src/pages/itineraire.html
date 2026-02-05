@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/nouvelItineraires.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script type="module" src="../scripts/itineraire.js"></script>
+    <title>Itinéraire</title>
+</head>
+
+<body>
+    <div id="navbar"></div>
+    <div class="title">
+        <h2 class="page__title"><img src="../../images/position.webp" alt="logo_itinéraires"
+                class="icon_menu">Itinéraire : <span id="itinerary_name"></span></h2>
+        <h3 class="page__title__small">Itinéraire de <span id="from"></span> à <span id="to"></span></h3>
+
+    </div>
+    <div class="content">
+        <div class="page">
+            <div class="result">
+                <h3 class="page__title">Feuille de route</h3>
+                <div id="results_container">
+                    <template id="template_itinerary">
+                        <div>
+                            <a href=""></a>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="page__button">
+                <a href="listePOI.html" class="button__POI">POI de l'Itinéraire</a>
+                <button class="button__Fav" id="suppr_fav_btn">Supprimer des Favoris</button>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>   
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/rechercheVille.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script src="../scripts/rechercheVille.js" type="module"></script>
+    <title>Recherche d'une ville</title>
+</head>
+
+<body>
+    <div class="content">
+        <div id="navbar"></div>
+        <div id="page" class="page">
+            <h2 class="page__title">Recherche d'une ville</h2>
+            <form class="page__select__form" id="recherheVille">
+                <div class="page__select__form__input">
+                    <img src="../../images/search.webp" alt="image_recherche" class="page__form__image">
+                    <input type="text" placeholder="Ville" class="form__input" list="ville_list" id="recherche_input">
+                    <span class="input_underline"></span>
+                    <datalist id="ville_list">
+                    </datalist>
+                </div>
+            </form>
+            <a href="javascript: history.go(-1)" class="link"><img src="../../images/arrow-small-left.png" alt="fléche"
+                    class="icon_menu">Retour</a>
+            <div class="page__poi">
+                <div class="page__poi__container">
+                    <h3 class="page__poi__title">POI</h3>
+                    <div class="page__poi__button">
+                        <button class="button">Trier</button>
+                        <button class="button">Filtrer</button>
+                    </div>
+                </div>
+                <div class="page__poi__result" id="poi_result">
+                    <template id="template_poi">
+                        <div>
+                            <p class="poi_name"></p>
+                            <div class="poi_theme_container"></div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+</body>
+
+</html>

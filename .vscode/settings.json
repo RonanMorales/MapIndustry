@@ -1,0 +1,7 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "Client_Lourd/lib/gson-2.13.2.jar",
+        "Client_Lourd/lib/postgresql-42.7.8.jar"
+    ]
+}

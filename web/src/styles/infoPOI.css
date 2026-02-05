@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    font-family: "Noto Sans", sans-serif;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.logo {
+    width: 90px;
+}
+
+.icon_menu {
+    width: 35px;
+    margin-right: 10px;
+}
+
+.icon_menu_list {
+    width: 25px;
+}
+
+.page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page__title {
+    color: #1D7878;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+.page__POI__title {
+    color: #1D7878;
+    margin: 0;
+    padding-left: 5px;
+}
+
+.page__POI {
+    margin: 10px;
+    margin-top: 100px;
+    border-radius: 10px;
+    width: 600px;
+}
+
+.page__POI__container {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right: 200px;
+}
+
+.page__POI__result {
+    border-radius: 10px;
+    border: 2px solid #1D7878;
+    width: calc(100% + 4px);
+    margin-left: -2px;
+    margin-right: -2px;
+    margin-bottom: -2px;
+    min-height: 100px;
+}
+
+.link {
+    color: #1D7878;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.page__POI__result>div {
+    padding: 20px 40px;
+}
+
+.info>span {
+    color: #1D7878;
+    font-weight: 600;
+}
+
+#theme_container {
+    display: flex;
+    gap: 10px;
+    color: white;
+}
+
+#theme_container>div {
+    padding: 3px 10px;
+    background-color: #E5651E;
+    border-radius: 1000px;
+}
+
+.page__POI__note {
+    display: flex;
+    justify-content: end;
+}
+
+.choix__note {
+    display: flex;
+    gap: 10px;
+}
+
+.choix__note__select {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #1D7878;
+}
+
+.choix__note__bouton {
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    background-color: #E5651E;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+    padding: 15px;
+    align-self: flex-start;
+    flex: 4;
+}
+
+.choix__note__bouton:disabled {
+    opacity: .7;
+    cursor: default;
+}

@@ -1,0 +1,9 @@
+package JOB;
+
+public enum FiltresPOI {
+    TOUT,           // Tout afficher
+    CULTURE,        // Musées, Histoire...
+    NATURE,         // Parcs, Jardins...
+    RESTAURATION,   // Restaurants, Cafés...
+    ACCESSIBLE_PMR  // Uniquement accessible PMR
+}

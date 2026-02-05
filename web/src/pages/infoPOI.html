@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/infoPOI.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script src="../scripts/infoPOI.js" defer></script>
+    <title>Liste des POI</title>
+</head>
+
+<body>
+    <div class="content">
+        <div id="navbar"></div>
+        <div id="page" class="page">
+            <h2 class="page__title" id="title"><img src="../../images/position.webp" alt="logo_itinéraires"
+                    class="icon_menu"></h2>
+
+
+            <div class="page__POI">
+                <a href="javascript: history.go(-1)" class="link"><img src="../../images/arrow-small-left.png"
+                        alt="flèche retour" class="icon_menu">Annuler</a>
+                <div class="page__POI__result" id="POI_result">
+                    <template id="template_POI">
+                        <div>
+                            <p id="latitude" class="info"></p>
+                            <p id="longitude" class="info"></p>
+                            <p id="distancedepuislecentre" class="info"></p>
+                            <p id="PMR" class="info"></p>
+                            <div id="theme_container"></div>
+                        </div>
+                    </template>
+
+                </div>
+                <div class="page__POI__note">
+                    <div class="choix__note">
+                        <select id="noteSelect" class="choix__note__select">
+                            <option selected="true" style="display:none">1-5</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <button type="button" id="noter" class="choix__note__bouton">
+                            Noter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+    </div>
+</body>
+
+</html>

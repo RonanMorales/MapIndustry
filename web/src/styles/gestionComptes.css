@@ -1,0 +1,89 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    font-family: "Noto Sans", sans-serif;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.logo {
+    width: 90px;
+}
+
+.icon_menu {
+    width: 35px;
+    margin-right: 10px;
+}
+
+.icon_menu_list {
+    width: 25px;
+}
+
+.page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page__title {
+    color: #1D7878;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+.page__compte__title {
+    color: #1D7878;
+    margin: 0;
+    padding-left: 5px;
+}
+
+.page__compte {
+    margin: 10px;
+    margin-top: 100px;
+    border-radius: 10px;
+    border: 2px solid #1D7878;
+    width: 1000px;
+}
+
+.page__compte__container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr 1.5fr 1.5fr .75fr; /* horrible mdr mais bon */
+    padding: 0 30px 0 10px;
+}
+
+.page__compte__result {
+    border-radius: 10px;
+    border: 2px solid #1D7878;
+    width: calc(100% + 4px);
+    margin-left: -2px;
+    margin-right: -2px;
+    margin-bottom: -2px;
+    min-height: 100px;
+}
+
+.user_row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr 1.5fr 1.5fr .75fr; /* horrible mdr mais bon */
+    align-items: center;
+    padding: 0 20px;
+}
+
+.edit_account, .delete_account{
+    cursor: pointer;
+    width: 25px;
+}

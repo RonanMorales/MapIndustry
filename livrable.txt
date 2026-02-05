@@ -1,0 +1,59 @@
+Accès site web 10.129.19.18:3000
+
+Application MapsIndustry 
+
+Admin 
+admin@gmail.com
+azerty
+
+Utilisateur 
+enzo.manau@gmail.com
+azerty
+
+Base de donnée 
+etu
+azerty1234
+
+
+VM 
+
+API 
+root 
+azerty
+// pas possible de ce login direct en root donc passer par ronan avec le mdp azerty 
+(
+    ssh 
+        ronan
+        azerty
+
+        Alexandre
+        s3.01a
+
+        Toma
+        s3.01t
+
+        Telio
+        s3.01t
+)
+
+
+BDD 
+
+root 
+azerty
+
+// pas possible de ce login direct en root donc passer par ronan avec le mdp azerty 
+// pas de connexion ssh
+
+IP API : 10.129.19.18
+IP BDD : 10.129.19.19
+
+Lancement 
+
+sur le serveur API 
+cd /root/api 
+node server.js
+
+Aller ensuite sur un navigateur connecté au réseau IUT et se rendre sur 10.129.19.18:3000 
+ou sur le client lourd, pour le client lourd il est nécessaire de soit lancer MapsIndustry.exe 
+soit via le fichier MapsMain.java dans le dossier display du client lourd.

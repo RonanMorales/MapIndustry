@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../images/logo.webp">
+    <link rel="stylesheet" href="../styles/suppression.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script type="module" src="../scripts/suppressionCompteAdmin.js"></script>
+    <title>Supprimer Compte </title>
+</head>
+
+<body>
+    <div id="navbar"></div>
+    <h2 class="page__title" id="page_title"></h2>
+    <div class="content">
+        <div id="page" class="page">
+            <form class="page__form">
+                <div class="page__form__checkbox">
+                    <input type="checkbox" id="checkbox" class="page__input">
+                    <label for="checkbox">Confirmer la Suppression</label>
+                </div>
+                <input type="submit" value="Supprimer" class="page__button" id="delete_btn" disabled>
+            </form>
+            <a href="../pages/gestionComptes.html" class="link"><img src="../../images/arrow-small-left.png" alt="fléche"
+                    class="icon_menu">Annuler</a>
+        </div>
+    </div>
+    <div id="footer"></div>
+</body>
+
+</html>

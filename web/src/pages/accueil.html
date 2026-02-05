@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../images/logo.webp">
+    <link rel="stylesheet" href="../styles/accueil.css">
+    <script src="../scripts/auth_utils.js"></script>
+    <script src="../scripts/verifAuth.js"></script>
+    <script src="../components/navbar.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <script src="../scripts/accueil.js" defer></script>
+    <title>Accueil</title>
+</head>
+
+<body>
+    <div id="navbar"></div>
+    <div id="page" class="page">
+        <h2 class="page__title">Maps Industry</h2>
+
+        <div class="page__carte">
+            <div class="carte-wrapper">
+                <img src="../images/carte.webp" alt="carte déco" class="page__carte__image">
+
+            </div>
+            <a href="../pages/nouvelItineraire.html" class="btn-zone zone-1"><img src="../images/position.webp"
+                    class="icon_menu_big">Itinéraire</a>
+            <a href="../pages/rechercheVille.html" class="btn-zone zone-2"><img src="../images/recherche_Ville.webp"
+                    class="icon_menu_big">Ville</a>
+        </div>
+
+        <div class="page__covoiturage">
+            <h2 class="page__title">Recherche point central de covoiturage</h2>
+
+            <div class="page__select">
+                <form class="page__select__form" id="meeting_point_form">
+                    <div class="page__select__form__input">
+                        <img src="../images/search.webp" alt="image_recherche" class="page__select__image">
+                        <input type="text" placeholder="Ville de départ" class="form__input" id="start" list="ville1_list">
+                        <span class="input_underline"></span>
+                        <datalist id="ville1_list">
+                        </datalist>
+                    </div>
+                    <div class="page__select__form__input">
+                        <img src="../images/search.webp" alt="image_recherche" class="page__select__image">
+                        <input type="text" placeholder="Ville d'arrivée" class="form__input" id="end" list="ville2_list">
+                        <span class="input_underline"></span>
+                        <datalist id="ville2_list">
+                        </datalist>
+                    </div>
+                    <button type="submit" class="page__select__button">
+                        <img src="../images/recherche_Ville.webp" alt="Envoyer" class="page__select__image">
+                    </button>
+                </form>
+            </div>
+
+            <div class="page__rassemblement" id="rdv_msg">
+                <h3 class="page__title__gras">Point de Rassemblement</h3>
+                <div class="page__result">
+                    <p class="rdv_msg">Rendez-vous à :</p>
+                    <p id="result_latitude" class="results_gps_data"></p>
+                    <p id="result_longitude" class="results_gps_data"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="footer"></div>
+</body>
+
+</html>
